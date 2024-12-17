@@ -115,7 +115,7 @@ Dicas para Sucesso
 *   Aprenda com cada iteração
     
 
-📚 Recursos para Aprofundamento
+Recursos para Aprofundamento
 -------------------------------
 
 *   Scikit-learn (biblioteca Python)
@@ -127,4 +127,4 @@ Dicas para Sucesso
 *   Comunidades de ML
     
 
-**Lembre-se**: Machine Learning é uma jornada de aprendizado contínuo! 🚀🤖
+**Lembre-se**: Machine Learning é uma jornada de aprendizado contínuo! 
