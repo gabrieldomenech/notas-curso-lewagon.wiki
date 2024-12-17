@@ -1,114 +1,117 @@
-Aula: Data Preparation (Preparação de Dados)
---------------------------------------------
+# Data Preparation - Guia Completo
 
-1\. Introdução
---------------
-
+## Introdução
 A preparação de dados é fundamental para o sucesso de modelos de machine learning. Vamos explorar cada etapa do processo.
 
-2\. Tratamento de Duplicatas
-----------------------------
+## Tratamento de Duplicatas
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python# Verificar duplicatas  duplicatas = df.duplicated().sum()  # Remover duplicatas  df = df.drop_duplicates()   `
+### Código
+```python
+# Verificar duplicatas
+duplicatas = df.duplicated().sum()
 
-**Por que remover duplicatas?**
+# Remover duplicatas
+df = df.drop_duplicates()
+```
 
-*   Evita data leakage
-    
-*   Previne viés no modelo
-    
-*   Mantém a integridade dos dados
-    
+## Tratamento de Dados Faltantes
 
-3\. Tratamento de Dados Faltantes
----------------------------------
+### Identificação
+```python
+# Verificar valores faltantes
+missing_values = df.isnull().sum()
+missing_percentage = (missing_values / len(df)) * 100
+```
 
-Identificação
--------------
+### Estratégias de Tratamento
+```python
+# Método 1: Imputação com SimpleImputer
+from sklearn.impute import SimpleImputer
+imputer = SimpleImputer(strategy='median')
+df['coluna'] = imputer.fit_transform(df[['coluna']])
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python# Verificar valores faltantes  missing_values = df.isnull().sum()  missing_percentage = (missing_values / len(df)) * 100   `
+# Método 2: Preenchimento com valor específico
+df['coluna'].fillna('NoValue', inplace=True)
 
-Estratégias de Tratamento
--------------------------
+# Método 3: Remoção de colunas
+df = df.drop(columns=['coluna_problematica'])
+```
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python# Método 1: Imputação com SimpleImputer  from sklearn.impute import SimpleImputer  imputer = SimpleImputer(strategy='median')  df['coluna'] = imputer.fit_transform(df[['coluna']])  # Método 2: Preenchimento com valor específico  df['coluna'].fillna('NoValue', inplace=True)  # Método 3: Remoção de colunas  df = df.drop(columns=['coluna_problematica'])   `
+## Scaling (Escalonamento)
 
-4\. Scaling (Escalonamento)
----------------------------
-
-StandardScaler
---------------
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   pythonfrom sklearn.preprocessing import StandardScaler  scaler = StandardScaler()  df['coluna'] = scaler.fit_transform(df[['coluna']])   `
-
-**Quando usar:**
-
-*   Dados com distribuição normal
-    
-*   Sem outliers significativos
-    
-
-RobustScaler
-------------
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   pythonfrom sklearn.preprocessing import RobustScaler  scaler = RobustScaler()  df['coluna'] = scaler.fit_transform(df[['coluna']])   `
+### StandardScaler
+```python
+from sklearn.preprocessing import StandardScaler
+scaler = StandardScaler()
+df['coluna'] = scaler.fit_transform(df[['coluna']])
+```
 
 **Quando usar:**
+- Dados com distribuição normal
+- Sem outliers significativos
 
-*   Dados com outliers
-    
-*   Distribuição não normal
-    
-
-MinMaxScaler
-------------
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   pythonfrom sklearn.preprocessing import MinMaxScaler  scaler = MinMaxScaler()  df['coluna'] = scaler.fit_transform(df[['coluna']])   `
+### RobustScaler
+```python
+from sklearn.preprocessing import RobustScaler
+scaler = RobustScaler()
+df['coluna'] = scaler.fit_transform(df[['coluna']])
+```
 
 **Quando usar:**
+- Dados com outliers
+- Distribuição não normal
 
-*   Features com valores positivos
-    
-*   Dados sem outliers significativos
-    
+### MinMaxScaler
+```python
+from sklearn.preprocessing import MinMaxScaler
+scaler = MinMaxScaler()
+df['coluna'] = scaler.fit_transform(df[['coluna']])
+```
 
-5\. Encoding de Variáveis Categóricas
--------------------------------------
+**Quando usar:**
+- Features com valores positivos
+- Dados sem outliers significativos
 
-One-Hot Encoding
-----------------
+## Encoding de Variáveis Categóricas
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python# Para variáveis categóricas múltiplas  df_encoded = pd.get_dummies(df, columns=['categoria'])   `
+### One-Hot Encoding
+```python
+# Para variáveis categóricas múltiplas
+df_encoded = pd.get_dummies(df, columns=['categoria'])
+```
 
-Label Encoding
---------------
+### Label Encoding
+```python
+from sklearn.preprocessing import LabelEncoder
+le = LabelEncoder()
+df['categoria'] = le.fit_transform(df['categoria'])
+```
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   pythonfrom sklearn.preprocessing import LabelEncoder  le = LabelEncoder()  df['categoria'] = le.fit_transform(df['categoria'])   `
+### Binary Encoding
+```python
+# Para variáveis binárias
+df['binary_feature'] = df['binary_feature'].map({'Yes': 1, 'No': 0})
+```
 
-Binary Encoding
----------------
+## Verificação Final
+```python
+# Verificar tipos de dados
+print(df.dtypes)
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python# Para variáveis binárias  df['binary_feature'] = df['binary_feature'].map({'Yes': 1, 'No': 0})   `
+# Verificar valores faltantes
+print(df.isnull().sum())
 
-6\. Feature Engineering
------------------------
-
-Transformações Cíclicas
------------------------
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python# Para dados temporais cíclicos (ex: meses, horas)  df['sin_mes'] = np.sin(2 * np.pi * df['mes'] / 12)  df['cos_mes'] = np.cos(2 * np.pi * df['mes'] / 12)   `
-
-7\. Verificação Final
----------------------
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python# Verificar tipos de dados  print(df.dtypes)  # Verificar valores faltantes  print(df.isnull().sum())  # Verificar dimensões do dataset  print(df.shape)   `
+# Verificar dimensões do dataset
+print(df.shape)
+```
 
 **Lembre-se:**
+- Sempre documente suas transformações
+- Mantenha consistência nas transformações
+- Aplique as mesmas transformações em dados de teste
+- Evite data leakage
 
-*   Sempre documente suas transformações
-    
-*   Mantenha consistência nas transformações
-    
-*   Aplique as mesmas transformações em dados de teste
-    
-*   Evite data leakage
+Citations:
+[1] https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/18183427/ee62a619-0065-44e9-87ca-4b0776f7771c/Data-preparation.pdf
+[2] https://pplx-res.cloudinary.com/image/upload/v1734403056/user_uploads/tyjiNkSXnZKJpAZ/image.jpg
+[3] https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/18183427/e2595af4-7257-4e91-ba4d-7b4119fb2df1/richtext_converted_to_markdown-2.md
