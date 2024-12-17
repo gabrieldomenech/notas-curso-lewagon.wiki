@@ -1,12 +1,12 @@
-🚀 Machine Learning para Iniciantes: Uma Jornada Completa de Aprendizado
+ Machine Learning para Iniciantes: Uma Jornada Completa de Aprendizado
 ------------------------------------------------------------------------
 
-🤔 O que é Machine Learning?
+O que é Machine Learning?
 ----------------------------
 
 Machine Learning é como **ensinar um computador a aprender por conta própria**. Imagine uma criança que aprende observando exemplos - é exatamente assim que os algoritmos funcionam!
 
-🌈 Tipos de Aprendizado
+Tipos de Aprendizado
 -----------------------
 
 1\. Aprendizado Supervisionado
@@ -25,12 +25,12 @@ Machine Learning é como **ensinar um computador a aprender por conta própria*
 *   **Exemplo**: Agrupar clientes com características similares
     
 
-🎯 Dois Tipos Principais de Problemas
+Dois Tipos Principais de Problemas
 -------------------------------------
 
 TipoObjetivoExemplo PráticoRegressãoPrever valores numéricosPreço de casas, temperaturaClassificaçãoPrever categoriasDiagnosticar doenças, reconhecer imagens
 
-🧩 Etapas Fundamentais
+Etapas Fundamentais
 ----------------------
 
 1.  **Coleta de Dados**
@@ -58,7 +58,7 @@ TipoObjetivoExemplo PráticoRegressãoPrever valores numéricosPreço de casas, 
     *   Verificar precisão e performance
         
 
-💡 Técnicas Importantes
+Técnicas Importantes
 -----------------------
 
 Train-Test Split
@@ -83,7 +83,7 @@ Cross-Validation
 *   Reduz risco de resultados enviesados
     
 
-🚨 Desafios Comuns
+Desafios Comuns
 ------------------
 
 1.  **Underfitting**
@@ -101,7 +101,7 @@ Cross-Validation
     *   Não generaliza bem
         
 
-🛠️ Dicas para Sucesso
+Dicas para Sucesso
 ----------------------
 
 *   Comece com problemas simples
